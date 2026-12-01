@@ -7,6 +7,9 @@ summary: "Or, what we still have to  learn from Smalltalk"
 date: 2025-05-15
 slides: /assets/presentations/oop-in-elixir.pdf
 video: https://youtu.be/Iv2ttW2-lRI?is=w82Sius2H0hwvSrG
+header:
+  image: /assets/images/oop-in-elixir-header.jpg
+  teaser: /assets/images/oop-in-elixir-teaser.jpg
 ---
 > I thought of objects being like biological cells and/or individual computers on a network, only able to communicate with messages.
 
