@@ -4,6 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
+**Before analyzing or changing anything, check the repo is current:** `git status`, `git fetch origin`, `git log HEAD..origin/main`. Breezy commits content straight to `main` from Taun's devices, so a local checkout falls behind without anyone working in it. Pull (`--ff-only`, clean tree) first.
+
+**Open follow-ups are GitHub issues** in this repo (and Breezy's in `taun/breezy`); read the open ones when picking up work. `gh` failing with 401 "Bad credentials" usually means a stale `GITHUB_TOKEN` in the environment: run it as `env -u GITHUB_TOKEN gh …` (and never print the token).
+
 Eleventy 3 needs Node 18+; `.nvmrc` and CI use Node 22 (the shell default may be older, so `nvm use` first).
 
 ```
@@ -34,5 +38,5 @@ A static site where every page is a **node** (`src/nodes/*.md`), and the views a
 ## Conventions
 
 - Static assets live in `src/assets/` (images, slide PDFs, sounds) and are referenced as `/assets/...`. Page URLs are `/` (home, every view via its query) and `/n/<slug>/`; `/talks/`, `/cv/`, `/connections/` only forward.
-- Content edits (nodes, `site.json`) are commonly committed separately from code changes, with code first.
-- Prose Claude writes for nodes follows the `taun-voice` skill (`.claude/skills/taun-voice/SKILL.md`) and is marked with its `[^claude]` "Co-written by Claude" attribution footnote; Taun's own words (resume bullets, quotes from him) are left verbatim and unmarked.
+- Content edits (nodes, `site.json`, `index.md`) are committed separately from code changes, with Claude's code first and Taun's content as a second commit. Leave Taun's content uncommitted unless Taun asks; stage explicit paths and check `git status` for his edits before `git add -A`.
+- Prose Claude writes for nodes follows the `taun-voice` skill (`.claude/skills/taun-voice/SKILL.md`) and is marked with its `[^claude]` "Co-written by Claude" attribution footnote; Taun's own words (resume bullets, quotes from him) are left verbatim and unmarked. Every node without that footnote is Taun's own writing, whatever the commit trailers say (`Co-Authored-By: Claude` on older commits, such as the Jekyll → Eleventy migration, marks migrations and code, not authorship); use those nodes as the voice corpus and quote them verbatim.
